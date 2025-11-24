@@ -1,0 +1,38 @@
+{% extends "store/base.html" %}
+{% block content %}
+<h2>Your Cart</h2>
+
+{% if cart %}
+<table class="table mt-3">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Product</th>
+      <th>Price</th>
+      <th>Qty</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in cart %}
+    <tr>
+      <td>{{ forloop.counter0 }}</td>
+      <td>{{ item.name }}</td>
+      <td>₹{{ item.price }}</td>
+      <td>{{ item.qty }}</td>
+      <td>
+        <a href="{% url 'cart_remove' forloop.counter0 %}" class="btn btn-sm btn-danger">
+          Remove
+        </a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<p class="fw-bold">Total: ₹{{ total }}</p>
+<a href="{% url 'place_order' %}" class="btn btn-success">Place Order</a>
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+{% endblock %}

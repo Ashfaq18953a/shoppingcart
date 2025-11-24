@@ -1,0 +1,34 @@
+{% extends "store/base.html" %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<div class="row mb-4">
+  <div class="col-md-3">
+    <div class="card p-3 bg-warning">
+      <h5>Total Products</h5>
+      <h3>{{ total_products }}</h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3 bg-info">
+      <h5>Total Orders</h5>
+      <h3>{{ total_orders }}</h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3 bg-secondary text-white">
+      <h5>Pending</h5>
+      <h3>{{ pending }}</h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3 bg-success text-white">
+      <h5>Shipped</h5>
+      <h3>{{ shipped }}</h3>
+    </div>
+  </div>
+</div>
+
+<a href="{% url 'admin_products' %}" class="btn btn-success me-2">Manage Products</a>
+<a href="{% url 'admin_orders' %}" class="btn btn-primary">Manage Orders</a>
+{% endblock %}

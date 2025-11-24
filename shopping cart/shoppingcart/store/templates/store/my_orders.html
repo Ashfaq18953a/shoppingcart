@@ -1,0 +1,46 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<h2 class="mb-4">My Orders</h2>
+
+{% if orders %}
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Items</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.id }}</td>
+            <td>{{ order.date|date:"d M Y, h:i A" }}</td>
+            <td>₹{{ order.total }}</td>
+
+            <td>
+                {% if order.status == "Pending" %}
+                    <span class="badge bg-warning text-dark">Pending</span>
+                {% elif order.status == "Shipped" %}
+                    <span class="badge bg-success">Shipped</span>
+                {% endif %}
+            </td>
+
+            <td>
+                {% for item in order.items %}
+                    {{ item.name }} (x{{ item.qty }}) – ₹{{ item.price }}<br>
+                {% endfor %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">You have no orders yet.</div>
+{% endif %}
+
+<a href="{% url 'product_list' %}" class="btn btn-primary mt-3">Back to Home</a>
+{% endblock %}

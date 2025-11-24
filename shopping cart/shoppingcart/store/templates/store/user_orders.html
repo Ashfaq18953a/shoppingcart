@@ -1,0 +1,24 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<h2>My Orders</h2>
+
+{% for order in orders %}
+<div style="border:1px solid #ddd;padding:15px;margin-top:15px;border-radius:10px;">
+    <strong>Order #{{ order.id }}</strong><br>
+    Date: {{ order.date }}<br>
+    Status: {{ order.status }}<br>
+    Total: ₹{{ order.total }}
+
+    <h4>Items:</h4>
+    <ul>
+        {% for item in order.products_json|safe|json_loads %}
+        <li>{{ item.name }} (x{{ item.qty }})</li>
+        {% endfor %}
+    </ul>
+</div>
+{% empty %}
+<p>No orders yet.</p>
+{% endfor %}
+
+{% endblock %}

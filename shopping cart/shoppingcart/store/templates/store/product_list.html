@@ -1,0 +1,52 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<style>
+.product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+.product-card {
+    width: 250px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+}
+.product-card img {
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.add-btn {
+    display: inline-block;
+    padding: 6px 14px;
+    background: #28a745;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+}
+.add-btn:hover {
+    background: #1e7e34;
+}
+</style>
+
+<h2 style="text-align:center; margin-bottom:20px;">Products</h2>
+
+<div class="product-grid">
+    {% for p in products %}
+    <div class="product-card">
+        <img src="{{ p.image }}" alt="{{ p.name }}">
+        <h4>{{ p.name }}</h4>
+        <p>{{ p.description }}</p>
+        <strong>₹{{ p.price }}</strong><br><br>
+
+        <a href="/cart/add/{{ p.id }}/" class="add-btn">Add to Cart</a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
